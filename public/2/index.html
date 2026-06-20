@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Air Pro — Apple</title>
+<meta name="description" content="Oxygen. Supercharged. Meet the O₂ engine — the most powerful breath we've ever engineered." />
+<link rel="stylesheet" href="/shared/base.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d1d1f' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M3 8h9a3 3 0 1 0-3-3'/><path d='M3 12h13.5a3 3 0 1 1-3 3'/><path d='M3 16h7a2.4 2.4 0 1 1-2.4 2.4'/></svg>" />
+<script defer src="/shared/chrome.js"></script>
+<script defer src="/shared/apple.js"></script>
+<script defer src="/shared/icons.js"></script>
+<style>
+  body { background: #000; color: #f5f5f7; }
+  .metal { background: linear-gradient(96deg,#b8b8be 6%, #f4f4f6 32%, #8a8a90 55%, #e7e7ea 78%, #9a9aa0 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+
+  /* HERO */
+  .hero { position: relative; min-height: calc(100vh - var(--bars)); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; overflow: hidden; padding: 60px 22px; }
+  .hero::before { content:""; position:absolute; inset:0; background: radial-gradient(120% 80% at 50% 120%, rgba(70,80,120,.5), transparent 55%), #000; }
+  .hero__eyebrow { position: relative; color:#86868b; font-family:var(--sf); font-weight:600; font-size: 19px; letter-spacing:0; margin-bottom: 6px; }
+  .hero h1 { position: relative; font-family: var(--sf); font-weight: 600; font-size: clamp(64px,15vw,180px); line-height: .92; letter-spacing: -.03em; }
+  .hero h1 small { display:block; font-size:.34em; font-weight:600; letter-spacing:-.01em; margin-top:.1em; }
+  .hero__tag { position: relative; font-family: var(--sf); font-weight: 600; font-size: clamp(22px,3.6vw,40px); margin-top: 14px; color:#f5f5f7; }
+  .hero__sub { position: relative; color:#a1a1a6; font-size: clamp(17px,2vw,21px); margin-top: 14px; max-width: 600px; }
+  .hero__cta { position: relative; margin-top: 26px; display:flex; gap: 26px; align-items:center; justify-content:center; flex-wrap:wrap; }
+
+  /* O2 ENGINE CHIP */
+  .chip-stage { height: 360vh; position: relative; }
+  .chip-pin { position: sticky; top: 0; height: 100vh; display: grid; place-items: center; overflow: hidden; }
+  .chip { width: min(60vw, 460px); aspect-ratio: 1; border-radius: 22%;
+    background:
+      linear-gradient(135deg,#1b1d28,#0a0b12),
+      repeating-linear-gradient(0deg, rgba(120,150,220,.10) 0 2px, transparent 2px 14px),
+      repeating-linear-gradient(90deg, rgba(120,150,220,.10) 0 2px, transparent 2px 14px);
+    border: 1px solid rgba(150,170,230,.28);
+    box-shadow: 0 0 0 1px rgba(255,255,255,.04) inset, 0 30px 120px rgba(60,90,180,.4);
+    display: grid; place-items: center; position: relative; will-change: transform; }
+  .chip::before { content:""; position:absolute; inset:18%; border-radius:18%;
+    background: radial-gradient(circle at 50% 42%, rgba(120,180,255,.55), rgba(40,70,140,.25) 55%, transparent 72%);
+    filter: blur(2px); }
+  .chip span { position: relative; font-family: var(--sf); font-weight: 700; font-size: clamp(40px,7vw,92px); letter-spacing:-.02em;
+    background: linear-gradient(180deg,#dbeaff,#5e9fe0); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+  .chip span small { font-size:.5em; }
+  .chip-copy { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 0 22px; pointer-events: none; }
+  .chip-copy h2 { font-family: var(--sf); font-weight: 600; font-size: clamp(34px,6vw,80px); line-height: 1.03; letter-spacing: -.02em; max-width: 16ch; opacity: 0; }
+  .chip-copy h2 .metal { display:inline-block; }
+
+  /* PERFORMANCE BARS */
+  .perf { max-width: 880px; margin: 0 auto; }
+  .perf__row { margin-bottom: 30px; }
+  .perf__row .top { display:flex; justify-content: space-between; align-items:baseline; margin-bottom: 10px; }
+  .perf__row .name { font-family: var(--sf); font-weight: 600; font-size: 19px; }
+  .perf__row .val { color:#86868b; font-size: 15px; }
+  .bar { height: 16px; border-radius: 980px; background: #1d1d1f; overflow: hidden; }
+  .bar__fill { height: 100%; width: 0; border-radius: 980px; transition: width 1.3s var(--ease); transition-delay: var(--d,0ms); }
+  .reveal.in .bar__fill { width: var(--w); }
+  .bar__fill--pro { background: linear-gradient(90deg,#3a7bd5,#6ec3f4); }
+  .bar__fill--old { background: #48484a; }
+
+  /* PRO STATS */
+  .pstats { display:grid; grid-template-columns: repeat(3,1fr); gap: 30px; text-align:center; }
+  .pstats .n { font-family:var(--sf); font-weight:600; font-size: clamp(44px,6vw,80px); letter-spacing:-.02em; }
+  .pstats .n .metal { display:inline-block; }
+  .pstats .l { color:#86868b; font-size: 16px; margin-top: 6px; max-width: 22ch; margin-inline:auto; }
+  @media (max-width: 833px){ .pstats { grid-template-columns: 1fr; gap: 44px; } }
+
+  /* TECH SPECS */
+  .specs-list { max-width: 820px; margin: 0 auto; }
+  .specs-list .row { display:grid; grid-template-columns: 240px 1fr; gap: 24px; padding: 26px 0; border-top: 1px solid #2a2a2c; }
+  .specs-list .row:last-child { border-bottom: 1px solid #2a2a2c; }
+  .specs-list dt { font-family: var(--sf); font-weight: 600; font-size: 19px; color:#f5f5f7; }
+  .specs-list dd { color:#a1a1a6; font-size: 17px; line-height: 1.5; }
+  @media (max-width: 640px){ .specs-list .row { grid-template-columns: 1fr; gap: 8px; } }
+
+  .sec-h { text-align:center; }
+  .sec-h h2 { font-family:var(--sf); font-weight:600; font-size: clamp(34px,5.4vw,64px); letter-spacing:-.015em; line-height:1.05; }
+  .sec-h p { color:#86868b; font-size: clamp(18px,2.2vw,21px); margin-top: 14px; max-width: 38ch; margin-inline:auto; }
+</style>
+</head>
+<body data-theme="dark">
+<div id="gnav-root"></div>
+
+<nav class="subnav subnav--dark" aria-label="Air Pro">
+  <div class="subnav__in">
+    <a class="subnav__name" href="/2">Air Pro</a>
+    <div class="subnav__right">
+      <ul class="subnav__links">
+        <li><a href="/1">Air</a></li>
+        <li><a href="/2" class="is-active">Air Pro</a></li>
+        <li><a href="/3">Editions</a></li>
+        <li><a href="/4">Environment</a></li>
+        <li><a href="/5">The Film</a></li>
+      </ul>
+      <a class="subnav__buy" href="/#buy">Buy</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <p class="hero__eyebrow">Air Pro</p>
+  <h1 class="metal">Air<small>Pro</small></h1>
+  <p class="hero__tag">Oxygen. Supercharged.</p>
+  <p class="hero__sub">The breath you know, rebuilt molecule by molecule for people who take respiration seriously.</p>
+  <div class="hero__cta">
+    <a class="btn btn--primary" href="#">From $0</a>
+    <a class="clink clink--dark" href="#engine">Watch the keynote</a>
+  </div>
+</header>
+
+<!-- O2 ENGINE CHIP REVEAL -->
+<section class="chip-stage" id="engine">
+  <div class="chip-pin">
+    <div class="chip" id="chip"><span>O<small>₂</small></span></div>
+    <div class="chip-copy">
+      <h2 id="chipCopy">Meet the <span class="metal">O₂&nbsp;engine</span>. Our most advanced breath, ever.</h2>
+    </div>
+  </div>
+</section>
+
+<!-- INTRO STATEMENT -->
+<section class="section sec-h reveal">
+  <div class="wrap">
+    <h2>A leap in <span class="metal">respiratory performance.</span></h2>
+    <p>Up to 2× the freshness. Half the carbon. All the air you can inhale, and then some.</p>
+  </div>
+</section>
+
+<!-- PERFORMANCE BARS -->
+<section class="section" id="perf">
+  <div class="wrap">
+    <p class="eyebrow center reveal" style="color:#6ec3f4;margin-bottom:50px">Up to 2× faster lungfuls.</p>
+    <div class="perf">
+      <div class="perf__row reveal">
+        <div class="top"><span class="name">Air Pro · O₂ engine</span><span class="val">2.0× freshness</span></div>
+        <div class="bar"><div class="bar__fill bar__fill--pro" style="--w:100%"></div></div>
+      </div>
+      <div class="perf__row reveal" style="--d:120ms">
+        <div class="top"><span class="name">Air (standard atmosphere)</span><span class="val">1.0× freshness</span></div>
+        <div class="bar"><div class="bar__fill bar__fill--old" style="--w:52%;--d:120ms"></div></div>
+      </div>
+      <div class="perf__row reveal" style="--d:240ms">
+        <div class="top"><span class="name">That stuffy meeting room</span><span class="val">0.3× freshness</span></div>
+        <div class="bar"><div class="bar__fill bar__fill--old" style="--w:18%;--d:240ms"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRO STATS -->
+<section class="section bg-ink">
+  <div class="wrap">
+    <div class="pstats">
+      <div class="reveal"><div class="n"><span class="metal" data-count="20.9" data-suffix="%">0</span></div><div class="l">Oxygen concentration, precision tuned</div></div>
+      <div class="reveal" style="--d:120ms"><div class="n"><span class="metal" data-count="6" data-suffix="L/min">0</span></div><div class="l">Peak ventilation throughput at rest</div></div>
+      <div class="reveal" style="--d:240ms"><div class="n"><span class="metal" data-count="0" data-prefix="−" data-suffix="dB">0</span></div><div class="l">Operating noise. It’s completely silent.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH SPECS -->
+<section class="section" id="specs">
+  <div class="wrap">
+    <div class="sec-h reveal" style="margin-bottom: 50px;"><h2>Tech Specs</h2></div>
+    <dl class="specs-list reveal">
+      <div class="row"><dt>Composition</dt><dd>78.09% Nitrogen · 20.95% Oxygen · 0.93% Argon · 0.04% Carbon dioxide · trace noble gases (Pro-grade purity)</dd></div>
+      <div class="row"><dt>Engine</dt><dd>O₂ engine with 2-stage alveolar exchange and adaptive partial-pressure scaling</dd></div>
+      <div class="row"><dt>Pressure</dt><dd>101.325 kPa at sea level. Automatically adjusts up to 8,848&nbsp;m.</dd></div>
+      <div class="row"><dt>Temperature range</dt><dd>Operates from −40°C to 50°C. Tastes best at 21°C.</dd></div>
+      <div class="row"><dt>Connectivity</dt><dd>Omnidirectional. No pairing required. Works with all noses, gills sold separately.</dd></div>
+      <div class="row"><dt>Battery</dt><dd>Geological. Continuous since 2.4 billion years ago.</dd></div>
+      <div class="row"><dt>In the box</dt><dd>Nothing. It’s already all around you. The box is also air.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="section sec-h reveal" style="padding-bottom: 18vh;">
+  <div class="wrap">
+    <h2 style="font-size:clamp(40px,8vw,104px)" class="metal">Breathe different.</h2>
+    <div class="hero__cta" style="margin-top:28px">
+      <a class="btn btn--primary" href="#">From $0</a>
+      <a class="clink clink--dark" href="/3">Explore the lineup</a>
+    </div>
+  </div>
+</section>
+
+<div id="afoot-root"></div>
+
+<script>
+  // Scroll-driven O₂ engine chip reveal (the classic Apple chip zoom)
+  document.addEventListener('DOMContentLoaded', function () {
+    const chip = document.getElementById('chip');
+    const copy = document.getElementById('chipCopy');
+    if (!chip || !window.Air) return;
+    Air.pinScrub('#engine', function (p) {
+      // 0–0.55: chip scales up and fades; 0.45–1: headline fades in
+      const scale = 1 + p * 5.2;
+      const chipOpacity = Air.clamp(1 - (p - 0.32) / 0.22, 0, 1);
+      chip.style.transform = 'scale(' + scale.toFixed(3) + ')';
+      chip.style.opacity = chipOpacity;
+      copy.style.opacity = Air.clamp((p - 0.4) / 0.25, 0, 1);
+      copy.style.transform = 'translateY(' + (20 - Air.clamp((p - 0.4) / 0.25, 0, 1) * 20).toFixed(1) + 'px)';
+    });
+  });
+</script>
+</body>
+</html>
