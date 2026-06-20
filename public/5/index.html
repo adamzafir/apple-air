@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Air — The Keynote</title>
+<meta name="description" content="Every morning. Pre-installed. Scroll through a sunrise, powered by Air." />
+<link rel="stylesheet" href="/shared/base.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d1d1f' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M3 8h9a3 3 0 1 0-3-3'/><path d='M3 12h13.5a3 3 0 1 1-3 3'/><path d='M3 16h7a2.4 2.4 0 1 1-2.4 2.4'/></svg>" />
+<script defer src="/shared/chrome.js"></script>
+<script defer src="/shared/apple.js"></script>
+<script defer src="/shared/icons.js"></script>
+<style>
+  /* Body is light; the keynote supplies its own dark sky via absolute layers,
+     so every section after it renders as a proper light Apple section. */
+  body { background: #fff; color: #1d1d1f; }
+
+  /* ---------- KEYNOTE PINNED SCENE ---------- */
+  .keynote { height: 480vh; position: relative; margin-top: calc(-1 * var(--nav-h)); }
+  .keynote__pin { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+  .sky { position: absolute; inset: 0; }
+  .sky__layer { position: absolute; inset: 0; will-change: opacity; }
+  .sky--night { background: linear-gradient(180deg,#04060f 0%, #0a1030 45%, #11214d 100%); opacity: 1; }
+  .sky--dawn  { background: linear-gradient(180deg,#1a1140 0%, #6a2b5e 38%, #d8694a 72%, #f2a65a 100%); opacity: 0; }
+  .sky--day   { background: linear-gradient(180deg,#3b8fd4 0%, #8fc8ef 52%, #e7f4ff 100%); opacity: 0; }
+
+  .stars { position: absolute; inset: 0; }
+  .star { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff; opacity: .8;
+    animation: twinkle 3s ease-in-out infinite; }
+  @keyframes twinkle { 0%,100% { opacity: .25; } 50% { opacity: 1; } }
+
+  .moon { position: absolute; top: 16%; left: 22%; width: 110px; height: 110px; border-radius: 50%;
+    background: radial-gradient(circle at 38% 36%, #ffffff, #d6def0 55%, #aeb8d6);
+    box-shadow: 0 0 60px rgba(200,215,255,.55); will-change: transform, opacity; }
+  .sun { position: absolute; top: 50%; left: 50%; width: 180px; height: 180px; margin: -90px 0 0 -90px; border-radius: 50%;
+    background: radial-gradient(circle at 50% 50%, #fff7e6, #ffd27a 45%, #ff9d4d 80%);
+    box-shadow: 0 0 120px 30px rgba(255,180,90,.55); opacity: 0; will-change: transform, opacity; }
+  .cloud { position: absolute; border-radius: 100px; background: rgba(255,255,255,.85);
+    filter: blur(2px); opacity: 0; will-change: transform, opacity; }
+  .cloud::before, .cloud::after { content:""; position:absolute; border-radius:50%; background: inherit; }
+  .cloud--1 { top: 30%; left: -20%; width: 260px; height: 60px; }
+  .cloud--1::before { width: 120px; height: 120px; top: -54px; left: 36px; }
+  .cloud--1::after { width: 90px; height: 90px; top: -38px; left: 140px; }
+  .cloud--2 { top: 56%; left: -25%; width: 200px; height: 48px; }
+  .cloud--2::before { width: 96px; height: 96px; top: -44px; left: 28px; }
+  .cloud--2::after { width: 70px; height: 70px; top: -28px; left: 110px; }
+  .horizon { position: absolute; left: 0; right: 0; bottom: -2px; height: 26vh;
+    background: linear-gradient(180deg, rgba(8,12,28,0), #060912 70%); opacity: .0; will-change: opacity; }
+
+  .scene-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 0 22px; pointer-events: none; will-change: opacity, transform; }
+  .scene-text .eb { font-family: var(--sf); font-weight: 600; font-size: clamp(15px,2vw,19px); letter-spacing: .04em; opacity: .85; margin-bottom: 10px; }
+  .scene-text h2 { font-family: var(--sf); font-weight: 600; font-size: clamp(40px,8vw,104px); line-height: 1; letter-spacing: -.025em; }
+  .scene-text p { font-family: var(--sf); font-weight: 600; font-size: clamp(18px,2.6vw,26px); margin-top: 14px; opacity: .8; }
+  .scene-text--light { color: #fff; }
+  .scene-text--dark { color: #1d1d1f; }
+  .scene-text .grad { background: linear-gradient(180deg,#fff,#ffd9a8); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+
+  .keynote__hint { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); color: rgba(255,255,255,.6);
+    font-size: 12px; letter-spacing: .06em; z-index: 5; will-change: opacity; }
+
+  /* ---------- GALLERY ---------- */
+  .gallery-head { display:flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 26px; flex-wrap: wrap; }
+  .gallery-head h2 { font-family:var(--sf); font-weight:600; font-size: clamp(28px,4vw,48px); letter-spacing:-.015em; color:#1d1d1f; }
+  .gallery { display: grid; grid-auto-flow: column; grid-auto-columns: min(78vw, 480px); gap: 18px;
+    overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 22px 26px; scroll-padding-left: 22px;
+    -webkit-overflow-scrolling: touch; }
+  .gallery::-webkit-scrollbar { height: 0; }
+  .gcard { scroll-snap-align: start; border-radius: 24px; aspect-ratio: 4/5; padding: 30px; color: #fff;
+    display: flex; flex-direction: column; justify-content: flex-end; position: relative; overflow: hidden; }
+  .gcard h3 { font-family:var(--sf); font-weight:600; font-size: 26px; letter-spacing:-.01em; position: relative; }
+  .gcard p { font-size: 16px; opacity: .88; margin-top: 6px; position: relative; }
+  .gcard .t { position: absolute; top: 26px; left: 30px; font-size: 14px; letter-spacing: .08em; opacity: .85; font-weight: 600; }
+  .gcard--1 { background: linear-gradient(160deg,#0a1030,#11214d); }
+  .gcard--2 { background: linear-gradient(160deg,#3a1f53,#b15a4e); }
+  .gcard--3 { background: linear-gradient(160deg,#d8694a,#f2a65a); }
+  .gcard--4 { background: linear-gradient(160deg,#3b8fd4,#8fc8ef); }
+  .gcard--5 { background: linear-gradient(160deg,#0e7a52,#39b483); }
+
+  /* ---------- TECH SPECS (light) ---------- */
+  .specs-list { max-width: 820px; margin: 0 auto; }
+  .specs-list .row { display:grid; grid-template-columns: 240px 1fr; gap: 24px; padding: 24px 0; border-top: 1px solid var(--hair); }
+  .specs-list .row:last-child { border-bottom: 1px solid var(--hair); }
+  .specs-list dt { font-family: var(--sf); font-weight: 600; font-size: 19px; color:#1d1d1f; }
+  .specs-list dd { color: var(--ink-soft); font-size: 17px; line-height: 1.5; }
+  @media (max-width: 640px){ .specs-list .row { grid-template-columns: 1fr; gap: 8px; } }
+
+  /* ---------- COMPARE ---------- */
+  .compare { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 980px; margin: 0 auto; }
+  .ccol { text-align: center; }
+  .ccol__hero { font-size: 64px; line-height: 1; }
+  .ccol h3 { font-family: var(--sf); font-weight: 600; font-size: 24px; margin-top: 10px; color:#1d1d1f; }
+  .ccol .price { color: var(--ink-soft); font-size: 15px; margin-top: 4px; }
+  .ccol .buy { margin-top: 14px; }
+  .ccol dl { margin-top: 24px; text-align: left; }
+  .ccol dl div { padding: 14px 0; border-top: 1px solid var(--hair); }
+  .ccol dt { font-size: 12px; color: var(--ink-soft); }
+  .ccol dd { font-size: 15px; color: #1d1d1f; margin-top: 3px; }
+  @media (max-width: 833px){ .compare { grid-template-columns: 1fr; gap: 40px; } }
+
+  .sec-h { text-align:center; }
+  .sec-h h2 { font-family:var(--sf); font-weight:600; font-size: clamp(34px,5.4vw,64px); letter-spacing:-.015em; line-height:1.05; color:#1d1d1f; }
+  .sec-h p { color:var(--ink-soft); font-size: clamp(18px,2.2vw,21px); margin-top:14px; max-width:40ch; margin-inline:auto; }
+</style>
+</head>
+<body data-theme="dark">
+<div id="gnav-root"></div>
+
+<!-- KEYNOTE PINNED SUNRISE -->
+<section class="keynote" id="keynote">
+  <div class="keynote__pin">
+    <div class="sky">
+      <div class="sky__layer sky--night"></div>
+      <div class="sky__layer sky--dawn" id="skyDawn"></div>
+      <div class="sky__layer sky--day" id="skyDay"></div>
+      <div class="stars" id="stars"></div>
+      <div class="moon" id="moon"></div>
+      <div class="sun" id="sun"></div>
+      <div class="cloud cloud--1" id="cloud1"></div>
+      <div class="cloud cloud--2" id="cloud2"></div>
+      <div class="horizon" id="horizon"></div>
+    </div>
+
+    <div class="scene-text scene-text--light" data-c="0.0" data-w="0.16">
+      <p class="eb">04:00</p>
+      <h2>It’s early.</h2>
+      <p>Somewhere, the day hasn’t started.</p>
+    </div>
+    <div class="scene-text scene-text--light" data-c="0.32" data-w="0.12" style="opacity:0">
+      <p class="eb">05:12</p>
+      <h2>The world is asleep.</h2>
+      <p>But something is already at work.</p>
+    </div>
+    <div class="scene-text scene-text--light" data-c="0.56" data-w="0.12" style="opacity:0">
+      <p class="eb">06:14 · FIRST LIGHT</p>
+      <h2 class="grad">Air.</h2>
+      <p>The original sunrise feature.</p>
+    </div>
+    <div class="scene-text scene-text--dark" data-c="0.84" data-w="0.15" style="opacity:0">
+      <p class="eb">07:00</p>
+      <h2>Every morning.<br />Pre&#8209;installed.</h2>
+      <p>No alarm required.</p>
+    </div>
+
+    <div class="keynote__hint" id="hint">Scroll to begin the day ↓</div>
+  </div>
+</section>
+
+<!-- PRODUCT SUB-NAV (appears after the keynote) -->
+<nav class="subnav" aria-label="Air">
+  <div class="subnav__in">
+    <a class="subnav__name" href="/5">The Film</a>
+    <div class="subnav__right">
+      <ul class="subnav__links">
+        <li><a href="/1">Air</a></li>
+        <li><a href="/2">Air Pro</a></li>
+        <li><a href="/3">Editions</a></li>
+        <li><a href="/4">Environment</a></li>
+        <li><a href="/5" class="is-active">The Film</a></li>
+      </ul>
+      <a class="subnav__buy" href="/#buy">Buy</a>
+    </div>
+  </div>
+</nav>
+
+<!-- INTRO -->
+<section class="section sec-h reveal">
+  <div class="wrap">
+    <h2>A product you experience<br />about 22,000 times a day.</h2>
+    <p>And not once have you had to charge it. Here’s a closer look at the morning, brought to you by Air.</p>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section--tight" id="gallery">
+  <div class="wrap wrap--wide">
+    <div class="gallery-head reveal">
+      <h2>Moments of Air.</h2>
+      <a class="clink" href="#">Watch the film</a>
+    </div>
+  </div>
+  <div class="gallery">
+    <div class="gcard gcard--1"><span class="t">04:00</span><h3>The still hour</h3><p>Cold, dense, and yours alone. Premium silence included.</p></div>
+    <div class="gcard gcard--2"><span class="t">05:12</span><h3>First stir</h3><p>The atmosphere warms by a single, decisive degree.</p></div>
+    <div class="gcard gcard--3"><span class="t">06:14</span><h3>Golden inhale</h3><p>Light hits the particles. You take the best breath of the day.</p></div>
+    <div class="gcard gcard--4"><span class="t">07:00</span><h3>Open sky</h3><p>Full brightness. Full lungs. Fully optimized for living.</p></div>
+    <div class="gcard gcard--5"><span class="t">All day</span><h3>Always on</h3><p>Background process. Zero CPU. Runs until you stop.</p></div>
+  </div>
+</section>
+
+<!-- TECH SPECS -->
+<section class="section bg-fog" id="specs">
+  <div class="wrap">
+    <div class="sec-h reveal" style="margin-bottom: 44px;"><h2>Tech Specs</h2></div>
+    <dl class="specs-list reveal">
+      <div class="row"><dt>Form factor</dt><dd>Gaseous. Conforms perfectly to any room, lung, or balloon.</dd></div>
+      <div class="row"><dt>Display</dt><dd>None. Air believes in looking up from your screen.</dd></div>
+      <div class="row"><dt>Audio</dt><dd>Carries every sound you’ve ever heard. Spatial by nature.</dd></div>
+      <div class="row"><dt>Weight</dt><dd>1.225 kg per cubic meter at sea level. You won’t feel a thing.</dd></div>
+      <div class="row"><dt>Sensors</dt><dd>Works with all five of yours. Smell sold separately by your nose.</dd></div>
+      <div class="row"><dt>Software</dt><dd>airOS — runs continuously, never asks you to restart.</dd></div>
+      <div class="row"><dt>Warranty</dt><dd>Lifetime. Specifically, your lifetime.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<section class="section" id="compare">
+  <div class="wrap wrap--wide">
+    <div class="sec-h reveal" style="margin-bottom: 50px;"><h2>Which Air is right for you?</h2></div>
+    <div class="compare reveal">
+      <div class="ccol">
+        <div class="ccol__hero sf" data-sf="wind"></div>
+        <h3>Air</h3>
+        <div class="price">From $0</div>
+        <div class="buy"><a class="btn btn--primary" href="/1" style="font-size:14px;padding:7px 16px">Learn more</a></div>
+        <dl>
+          <div><dt>Best for</dt><dd>Everyone, everywhere</dd></div>
+          <div><dt>Oxygen</dt><dd>20.95%</dd></div>
+          <div><dt>Setup</dt><dd>Already done</dd></div>
+          <div><dt>Refills</dt><dd>Infinite</dd></div>
+        </dl>
+      </div>
+      <div class="ccol">
+        <div class="ccol__hero sf" data-sf="gauge"></div>
+        <h3>Air Pro</h3>
+        <div class="price">From $0</div>
+        <div class="buy"><a class="btn btn--primary" href="/2" style="font-size:14px;padding:7px 16px">Learn more</a></div>
+        <dl>
+          <div><dt>Best for</dt><dd>Serious respirators</dd></div>
+          <div><dt>Oxygen</dt><dd>20.95%, tuned</dd></div>
+          <div><dt>Setup</dt><dd>Already done</dd></div>
+          <div><dt>Engine</dt><dd>O₂ engine</dd></div>
+        </dl>
+      </div>
+      <div class="ccol">
+        <div class="ccol__hero sf" data-sf="bubbles"></div>
+        <h3>Air mini</h3>
+        <div class="price">From $0</div>
+        <div class="buy"><a class="btn btn--primary" href="/3" style="font-size:14px;padding:7px 16px">Learn more</a></div>
+        <dl>
+          <div><dt>Best for</dt><dd>Short breaths, big style</dd></div>
+          <div><dt>Oxygen</dt><dd>20.95%</dd></div>
+          <div><dt>Setup</dt><dd>Already done</dd></div>
+          <div><dt>Editions</dt><dd>Six</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="section sec-h reveal" style="padding-bottom: 16vh;">
+  <div class="wrap">
+    <h2>Wake up to Air.</h2>
+    <p>It’s the first thing you’ll do tomorrow. And every day after that.</p>
+    <div style="margin-top:26px; display:flex; gap:24px; justify-content:center; align-items:center; flex-wrap:wrap;">
+      <a class="btn btn--primary" href="/">Explore the lineup</a>
+      <a class="clink" href="/1">Back to Air</a>
+    </div>
+  </div>
+</section>
+
+<div id="afoot-root"></div>
+
+<script>
+  // Build a starfield
+  (function () {
+    var stars = document.getElementById('stars');
+    if (!stars) return;
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < 70; i++) {
+      var s = document.createElement('div');
+      s.className = 'star';
+      s.style.left = Math.random() * 100 + '%';
+      s.style.top = Math.random() * 72 + '%';
+      var sc = 0.5 + Math.random() * 1.6;
+      s.style.transform = 'scale(' + sc + ')';
+      s.style.animationDelay = (-Math.random() * 3) + 's';
+      frag.appendChild(s);
+    }
+    stars.appendChild(frag);
+  })();
+
+  // Drive the sunrise from scroll
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!window.Air) return;
+    var clamp = Air.clamp;
+    var dawn = document.getElementById('skyDawn');
+    var day = document.getElementById('skyDay');
+    var stars = document.getElementById('stars');
+    var moon = document.getElementById('moon');
+    var sun = document.getElementById('sun');
+    var c1 = document.getElementById('cloud1');
+    var c2 = document.getElementById('cloud2');
+    var horizon = document.getElementById('horizon');
+    var hint = document.getElementById('hint');
+    var nav = document.querySelector('.gnav');
+    var texts = [].slice.call(document.querySelectorAll('.scene-text'));
+
+    // triangular pulse helper
+    function tri(p, center, half) { return clamp(1 - Math.abs(p - center) / half, 0, 1); }
+
+    Air.pinScrub('#keynote', function (p) {
+      dawn.style.opacity = tri(p, 0.5, 0.32);
+      day.style.opacity = clamp((p - 0.58) / 0.22, 0, 1);
+      stars.style.opacity = clamp(1 - (p - 0.05) / 0.32, 0, 1);
+
+      // moon rises slightly then fades
+      moon.style.opacity = clamp(1 - p / 0.38, 0, 1);
+      moon.style.transform = 'translateY(' + (-p * 160).toFixed(1) + 'px)';
+
+      // sun climbs from below the fold to the upper sky
+      var sp = clamp((p - 0.4) / 0.5, 0, 1);
+      sun.style.opacity = clamp((p - 0.42) / 0.18, 0, 1);
+      sun.style.transform = 'translateY(' + (260 - sp * 360).toFixed(1) + 'px)';
+
+      // clouds drift in during the day
+      var cp = clamp((p - 0.62) / 0.3, 0, 1);
+      c1.style.opacity = cp * 0.95;
+      c1.style.transform = 'translateX(' + (cp * 60).toFixed(1) + 'vw)';
+      c2.style.opacity = cp * 0.9;
+      c2.style.transform = 'translateX(' + (cp * 72).toFixed(1) + 'vw)';
+
+      horizon.style.opacity = clamp(1 - p / 0.5, 0, 1) * 0.9;
+      hint.style.opacity = clamp(1 - p / 0.08, 0, 1);
+
+      // crossfade the four captions
+      texts.forEach(function (t) {
+        var center = parseFloat(t.dataset.c), half = parseFloat(t.dataset.w);
+        var o = tri(p, center, half);
+        t.style.opacity = o;
+        t.style.transform = 'translateY(' + ((1 - o) * 30 * (p < center ? 1 : -1)).toFixed(1) + 'px)';
+      });
+
+      // switch global nav from dark (night) to light (day)
+      if (nav) nav.classList.toggle('gnav--dark', p < 0.5);
+    });
+  });
+</script>
+</body>
+</html>
