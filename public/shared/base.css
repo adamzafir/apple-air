@@ -1,0 +1,235 @@
+/* ============================================================
+   Air — shared Apple design system
+   Typography, global nav, product sub-nav, footer, buttons,
+   and the scroll-reveal motion primitives used across /1–/5.
+   ============================================================ */
+
+:root {
+  /* Apple's real system font stack — renders true San Francisco on macOS */
+  --sf: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont,
+        "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --sf-text: "SF Pro Text", -apple-system, BlinkMacSystemFont,
+        "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  --ink: #1d1d1f;          /* Apple's near-black text */
+  --ink-soft: #6e6e73;     /* Apple's secondary gray */
+  --hair: #d2d2d7;         /* hairline borders */
+  --paper: #ffffff;
+  --fog: #f5f5f7;          /* Apple's signature light gray */
+  --blue: #0071e3;         /* button blue */
+  --link: #06c;            /* link blue (light) */
+  --link-dark: #2997ff;    /* link blue (dark) */
+
+  /* Apple's signature easing curves */
+  --ease: cubic-bezier(0.28, 0.11, 0.32, 1);
+  --ease-soft: cubic-bezier(0.25, 0.1, 0.25, 1);
+
+  --nav-h: 44px;
+  --subnav-h: 52px;
+  --bars: 96px; /* nav + subnav, for full-height heroes */
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sf-text);
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.47059;
+  letter-spacing: -0.022em;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  padding-top: var(--nav-h); /* reserve space for the fixed global nav */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}
+
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+img { display: block; max-width: 100%; }
+::selection { background: rgba(0,113,227,.22); }
+
+/* ----------------------------------------------------------
+   Global Apple navigation bar
+   ---------------------------------------------------------- */
+.gnav {
+  position: fixed; top: 0; left: 0; right: 0; height: var(--nav-h);
+  z-index: 9999;
+  background: rgba(251,251,253,.72);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(0,0,0,.08);
+}
+.gnav__in {
+  max-width: 1024px; margin: 0 auto; height: 100%;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 22px;
+}
+.gnav a {
+  color: #1d1d1f; opacity: .82; text-decoration: none;
+  font-family: var(--sf-text); font-size: 12px; letter-spacing: -.01em;
+  font-weight: 400; line-height: var(--nav-h); transition: opacity .2s;
+  white-space: nowrap;
+}
+.gnav a:hover { opacity: 1; text-decoration: none; }
+.gnav__logo { display: flex; align-items: center; opacity: .82; }
+.gnav__logo svg { width: 14px; height: 16px; fill: #1d1d1f; }
+.gnav__list { display: flex; align-items: center; gap: 0; list-style: none; flex: 1; justify-content: space-between; max-width: 760px; margin: 0 auto; }
+.gnav__list a { padding: 0 6px; }
+.gnav__icons { display: flex; align-items: center; gap: 18px; }
+.gnav__icons svg { width: 15px; height: 16px; fill: #1d1d1f; opacity: .82; }
+@media (max-width: 833px) {
+  .gnav__list { display: none; }
+}
+
+/* Dark-mode global nav variant (used on dark hero pages) */
+.gnav--dark { background: rgba(22,22,23,.72); border-bottom-color: rgba(255,255,255,.12); }
+.gnav--dark a, .gnav--dark .gnav__logo { color: #f5f5f7; }
+.gnav--dark .gnav__logo svg, .gnav--dark .gnav__icons svg { fill: #f5f5f7; }
+
+/* ----------------------------------------------------------
+   Product sub-nav (the second bar Apple adds per product)
+   ---------------------------------------------------------- */
+.subnav {
+  position: sticky; top: var(--nav-h); z-index: 9000; height: var(--subnav-h);
+  background: rgba(250,250,252,.82);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(0,0,0,.12);
+}
+.subnav__in {
+  max-width: 980px; margin: 0 auto; height: 100%;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 22px;
+}
+.subnav__name { font-family: var(--sf); font-size: 21px; font-weight: 600; letter-spacing: -.012em; color: var(--ink); text-decoration: none; }
+a.subnav__name:hover { text-decoration: none; opacity: .85; }
+.subnav__right { display: flex; align-items: center; gap: 24px; }
+.subnav__links { display: flex; gap: 24px; list-style: none; }
+.subnav__links a { font-size: 12px; color: var(--ink-soft); }
+.subnav__links a:hover { color: var(--ink); text-decoration: none; }
+.subnav__links a.is-active { color: var(--ink); font-weight: 500; }
+.subnav__buy {
+  background: var(--blue); color: #fff !important;
+  font-size: 12px; font-weight: 400; padding: 4px 11px; border-radius: 980px;
+  transition: background .2s;
+}
+.subnav__buy:hover { background: #0077ed; text-decoration: none !important; }
+@media (max-width: 833px) { .subnav__links { display: none; } }
+
+.subnav--dark { background: rgba(29,29,31,.82); border-bottom-color: rgba(255,255,255,.16); }
+.subnav--dark .subnav__name { color: #f5f5f7; }
+.subnav--dark .subnav__links a { color: #a1a1a6; }
+.subnav--dark .subnav__links a:hover { color: #f5f5f7; }
+.subnav--dark .subnav__links a.is-active { color: #f5f5f7; }
+
+/* ----------------------------------------------------------
+   Typography utilities (mirrors Apple's editorial scale)
+   ---------------------------------------------------------- */
+.eyebrow {
+  font-family: var(--sf); font-weight: 600; letter-spacing: 0;
+  font-size: clamp(19px, 2.4vw, 28px); line-height: 1.1; margin-bottom: 6px;
+}
+.headline {
+  font-family: var(--sf); font-weight: 600;
+  font-size: clamp(40px, 7vw, 80px); line-height: 1.05;
+  letter-spacing: -.015em;
+}
+.headline--mega {
+  font-weight: 600; font-size: clamp(64px, 13vw, 168px);
+  line-height: .95; letter-spacing: -.025em;
+}
+.subhead {
+  font-family: var(--sf); font-weight: 600;
+  font-size: clamp(24px, 4vw, 40px); line-height: 1.1; letter-spacing: -.01em;
+}
+.intro {
+  font-family: var(--sf); font-weight: 400;
+  font-size: clamp(21px, 3vw, 32px); line-height: 1.25; letter-spacing: -.01em;
+  color: var(--ink);
+}
+.lead { font-size: clamp(17px, 2vw, 21px); line-height: 1.4; color: var(--ink-soft); }
+
+/* Apple's blue chevron text links */
+.clink { color: var(--link); font-size: clamp(17px, 2vw, 21px); display: inline-flex; align-items: center; gap: 2px; }
+.clink::after { content: "›"; font-weight: 400; transform: translateY(-1px); transition: transform .25s var(--ease); }
+.clink:hover { text-decoration: none; }
+.clink:hover::after { transform: translate(3px, -1px); }
+.clink--dark { color: var(--link-dark); }
+
+/* Pill buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--sf-text); font-size: 17px; letter-spacing: -.01em;
+  padding: 11px 22px; border-radius: 980px; cursor: pointer; border: none;
+  transition: background .2s, transform .2s var(--ease), opacity .2s;
+}
+.btn--primary { background: var(--blue); color: #fff; }
+.btn--primary:hover { background: #0077ed; text-decoration: none; }
+.btn--ghost { background: transparent; color: var(--link); border: 1px solid transparent; }
+.btn--ghost:hover { text-decoration: none; }
+.btn:active { transform: scale(.97); }
+
+/* layout helpers */
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 22px; }
+.wrap--wide { max-width: 1200px; }
+.center { text-align: center; }
+.section { padding: 100px 0; }
+.section--tight { padding: 64px 0; }
+.gradient-text {
+  background: linear-gradient(90deg, #6ec3f4, #3a7bd5, #6ec3f4);
+  background-size: 200% auto;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+
+/* ----------------------------------------------------------
+   Scroll-reveal motion primitive
+   ---------------------------------------------------------- */
+.reveal {
+  opacity: 0; transform: translateY(48px);
+  transition: opacity 1s var(--ease), transform 1s var(--ease);
+  transition-delay: var(--d, 0ms);
+  will-change: opacity, transform;
+}
+.reveal.in { opacity: 1; transform: none; }
+.reveal--blur { filter: blur(8px); }
+.reveal--blur.in { filter: blur(0); }
+.reveal--scale { transform: translateY(48px) scale(.96); }
+.reveal--scale.in { transform: none; }
+
+/* ----------------------------------------------------------
+   Footer (Apple's multi-column legal footer)
+   ---------------------------------------------------------- */
+.afoot { background: var(--fog); color: var(--ink-soft); font-size: 12px; line-height: 1.33; }
+.afoot__in { max-width: 980px; margin: 0 auto; padding: 0 22px; }
+.afoot__note { padding: 17px 0; border-bottom: 1px solid #d6d6d6; }
+.afoot__note p { margin-bottom: 8px; max-width: 820px; }
+.afoot__cols {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 0 22px;
+  padding: 18px 0; border-bottom: 1px solid #d6d6d6;
+}
+.afoot__cols h4 { font-size: 12px; color: var(--ink); margin-bottom: 9px; font-weight: 600; }
+.afoot__cols ul { list-style: none; }
+.afoot__cols li { margin-bottom: 8px; }
+.afoot__cols a { color: var(--ink-soft); }
+.afoot__cols a:hover { color: var(--ink); text-decoration: underline; }
+.afoot__bar { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 17px 0 34px; }
+.afoot__bar a { color: var(--ink-soft); }
+@media (max-width: 833px) { .afoot__cols { grid-template-columns: repeat(2, 1fr); } }
+
+/* Inline SVG icons (replaces emoji); scale with font-size, inherit color */
+.sf { display: inline-flex; line-height: 0; vertical-align: middle; }
+.sf-svg { width: 1em; height: 1em; display: block; }
+
+/* Helpers for dark sections */
+.bg-black { background: #000; color: #f5f5f7; }
+.bg-fog { background: var(--fog); }
+.bg-ink { background: #161617; color: #f5f5f7; }
