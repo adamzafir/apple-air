@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Air Editions — Apple</title>
+<meta name="description" content="Air. Now in six flavors of nowhere. Pick your atmosphere." />
+<link rel="stylesheet" href="/shared/base.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d1d1f' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M3 8h9a3 3 0 1 0-3-3'/><path d='M3 12h13.5a3 3 0 1 1-3 3'/><path d='M3 16h7a2.4 2.4 0 1 1-2.4 2.4'/></svg>" />
+<script defer src="/shared/chrome.js"></script>
+<script defer src="/shared/apple.js"></script>
+<script defer src="/shared/icons.js"></script>
+<style>
+  body { background: #fff; }
+  :root { --accent: #2f7fd6; --c1: #bfe3ff; --c2: #2f7fd6; --bg1: #eaf6ff; --bg2: #d3ecff; }
+
+  /* HERO */
+  .hero { position: relative; padding: 70px 22px; text-align: center;
+    background: linear-gradient(180deg, var(--bg1), var(--bg2));
+    transition: background 1s var(--ease); overflow: hidden; }
+  .hero__eyebrow { font-family: var(--sf); font-weight: 600; font-size: clamp(19px,2.4vw,26px); color: var(--accent); transition: color .8s var(--ease); }
+  .hero h1 { font-family: var(--sf); font-weight: 600; font-size: clamp(48px,9vw,108px); line-height: 1; letter-spacing: -.025em; color: #1d1d1f; margin-top: 4px; }
+  .hero__tag { font-family: var(--sf); font-weight: 600; font-size: clamp(20px,3vw,32px); color: #1d1d1f; margin-top: 10px; }
+  .hero__edition { color: var(--ink-soft); font-size: clamp(16px,2vw,19px); margin-top: 10px; min-height: 1.4em; transition: color .6s; }
+
+  /* CANISTER */
+  .stage { display: grid; place-items: center; margin: 30px 0 26px; }
+  .canister { position: relative; width: 168px; height: 360px; }
+  .canister__cap { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 72px; height: 26px;
+    border-radius: 10px 10px 6px 6px; background: linear-gradient(180deg,#fafafa,#d8d8dc); box-shadow: 0 3px 8px rgba(0,0,0,.12); z-index: 3; }
+  .canister__body { position: absolute; top: 22px; left: 0; right: 0; bottom: 0; border-radius: 84px / 60px 60px 64px 64px;
+    background: linear-gradient(160deg, var(--c1), var(--c2)); overflow: hidden;
+    box-shadow: inset 0 0 40px rgba(255,255,255,.45), 0 30px 60px -20px rgba(0,0,0,.35);
+    transition: background 1s var(--ease); animation: bob 6s ease-in-out infinite; }
+  @keyframes bob { 0%,100%{ transform: translateY(0); } 50%{ transform: translateY(-12px); } }
+  .canister__gloss { position: absolute; top: 8%; left: 14%; width: 26%; height: 76%; border-radius: 50%;
+    background: linear-gradient(180deg, rgba(255,255,255,.6), rgba(255,255,255,0)); filter: blur(2px); }
+  .canister__label { position: absolute; left: 0; right: 0; top: 44%; text-align: center; color: rgba(255,255,255,.95);
+    font-family: var(--sf); font-weight: 600; font-size: 30px; letter-spacing: .02em; text-shadow: 0 1px 6px rgba(0,0,0,.18); }
+  .canister__sub { position:absolute; left:0; right:0; top:54%; text-align:center; color: rgba(255,255,255,.8); font-size: 12px; letter-spacing:.18em; text-transform: uppercase; }
+  .bubble { position: absolute; bottom: -20px; border-radius: 50%; background: rgba(255,255,255,.5); animation: rise linear infinite; }
+  @keyframes rise { to { transform: translateY(-380px); opacity: 0; } }
+
+  /* SWATCHES */
+  .swatches { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-top: 8px; }
+  .swatch { width: 30px; height: 30px; border-radius: 50%; cursor: pointer; border: 2px solid rgba(0,0,0,.1);
+    transition: transform .25s var(--ease), box-shadow .25s; position: relative; }
+  .swatch[aria-pressed="true"] { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #0071e3; transform: scale(1.05); }
+  .swatch:hover { transform: scale(1.12); }
+
+  /* PASTEL FEATURE CARDS */
+  .cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+  .card { border-radius: 26px; padding: 38px; min-height: 320px; display: flex; flex-direction: column; justify-content: flex-end; color: #1d1d1f; }
+  .card h3 { font-family: var(--sf); font-weight: 600; font-size: clamp(24px,2.4vw,28px); letter-spacing: -.01em; }
+  .card p { color: rgba(0,0,0,.62); font-size: 17px; margin-top: 8px; }
+  .card .emoji { font-size: 52px; margin-bottom: auto; }
+  .card--a { background: #e3f0ff; } .card--b { background: #e7f8ee; } .card--c { background: #fff1e0; }
+  .card--d { background: #f1e9ff; } .card--e { background: #e6f8f7; } .card--f { background: #fde9f1; }
+  @media (max-width: 833px){ .cards { grid-template-columns: 1fr; } }
+
+  .sec-h { text-align:center; }
+  .sec-h h2 { font-family: var(--sf); font-weight: 600; font-size: clamp(34px,5.4vw,64px); letter-spacing: -.015em; line-height: 1.05; color:#1d1d1f; }
+  .sec-h p { color: var(--ink-soft); font-size: clamp(18px,2.2vw,21px); margin-top: 14px; max-width: 40ch; margin-inline:auto; }
+
+  /* COMPARE STRIP */
+  .compare { display:grid; grid-template-columns: repeat(3,1fr); gap: 0; max-width: 900px; margin: 0 auto; border-radius: 22px; overflow: hidden; border: 1px solid var(--hair); }
+  .compare > div { padding: 30px 26px; text-align:center; border-right: 1px solid var(--hair); }
+  .compare > div:last-child { border-right: none; }
+  .compare .big { font-family: var(--sf); font-weight: 600; font-size: clamp(30px,4vw,46px); letter-spacing:-.02em; color: var(--accent); transition: color .8s; }
+  .compare .lab { color: var(--ink-soft); font-size: 15px; margin-top: 6px; }
+  @media (max-width:640px){ .compare { grid-template-columns: 1fr; } .compare > div { border-right:none; border-bottom:1px solid var(--hair);} }
+</style>
+</head>
+<body>
+<div id="gnav-root"></div>
+
+<nav class="subnav" aria-label="Air Editions">
+  <div class="subnav__in">
+    <a class="subnav__name" href="/3">Air <span style="font-weight:400;color:var(--ink-soft)">Editions</span></a>
+    <div class="subnav__right">
+      <ul class="subnav__links">
+        <li><a href="/1">Air</a></li>
+        <li><a href="/2">Air Pro</a></li>
+        <li><a href="/3" class="is-active">Editions</a></li>
+        <li><a href="/4">Environment</a></li>
+        <li><a href="/5">The Film</a></li>
+      </ul>
+      <a class="subnav__buy" href="/#buy">Buy</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="editions">
+  <p class="hero__eyebrow">Air Editions</p>
+  <h1>Pick your atmosphere.</h1>
+  <p class="hero__tag">Now in six flavors of nowhere.</p>
+  <div class="stage">
+    <div class="canister">
+      <div class="canister__cap"></div>
+      <div class="canister__body" id="canBody">
+        <div class="canister__gloss"></div>
+        <div class="canister__label">Air</div>
+        <div class="canister__sub" id="canSub">Mountain</div>
+      </div>
+    </div>
+  </div>
+  <p class="hero__edition" id="edTag">Crisp, with notes of pine and altitude.</p>
+  <div class="swatches" id="swatches" role="group" aria-label="Choose an Air edition"></div>
+</header>
+
+<!-- INTRO -->
+<section class="section sec-h reveal">
+  <div class="wrap">
+    <h2>Same air. Wildly different vibes.</h2>
+    <p>Every Air is 100% the exact same gas. We just photographed it in nicer locations.</p>
+  </div>
+</section>
+
+<!-- FEATURE CARDS -->
+<section class="section" id="features">
+  <div class="wrap wrap--wide">
+    <div class="cards">
+      <div class="card card--a reveal"><div class="emoji sf" data-sf="mountain"></div><h3>Mountain</h3><p>Crisp and thin. Comes with a complimentary sense of accomplishment.</p></div>
+      <div class="card card--e reveal" style="--d:80ms"><div class="emoji sf" data-sf="waves"></div><h3>Ocean</h3><p>Salt, mist, and a faint, unverifiable hint of seagull.</p></div>
+      <div class="card card--b reveal" style="--d:160ms"><div class="emoji sf" data-sf="tree"></div><h3>Forest</h3><p>Petrichor and chlorophyll. Now with 12% more photosynthesis.</p></div>
+      <div class="card card--c reveal"><div class="emoji sf" data-sf="sun"></div><h3>Desert</h3><p>Dry, warm, and faintly of absolutely nothing. Minimalism, inhaled.</p></div>
+      <div class="card card--d reveal" style="--d:80ms"><div class="emoji sf" data-sf="moon"></div><h3>Midnight</h3><p>Cool, quiet, slightly mysterious. Pairs well with overthinking.</p></div>
+      <div class="card card--f reveal" style="--d:160ms"><div class="emoji sf" data-sf="flower"></div><h3>Meadow</h3><p>Pollen-forward and proud. Allergy sufferers, this one’s a journey.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<section class="section bg-fog">
+  <div class="wrap">
+    <div class="sec-h reveal" style="margin-bottom:44px"><h2>How they compare.</h2></div>
+    <div class="compare reveal">
+      <div><div class="big" id="cmp1">0.04%</div><div class="lab">CO₂ — identical, every edition</div></div>
+      <div><div class="big" id="cmp2">∞</div><div class="lab">Refills included, all editions</div></div>
+      <div><div class="big" id="cmp3">$0</div><div class="lab">Price difference. None. It’s air.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="section sec-h reveal" style="padding-bottom: 16vh;">
+  <div class="wrap">
+    <h2>There’s an Air for everyone.</h2>
+    <p>Because there’s literally air everywhere. That’s the whole idea.</p>
+    <div style="margin-top:26px; display:flex; gap:24px; justify-content:center; align-items:center; flex-wrap:wrap;">
+      <a class="btn btn--primary" href="#editions">Choose your Air</a>
+      <a class="clink" href="/4">Air & the planet</a>
+    </div>
+  </div>
+</section>
+
+<div id="afoot-root"></div>
+
+<script>
+  (function () {
+    var editions = [
+      { name:'Mountain', tag:'Crisp, with notes of pine and altitude.',      c1:'#cfeaff', c2:'#2f7fd6', accent:'#2f7fd6', bg1:'#eaf6ff', bg2:'#d3ecff' },
+      { name:'Ocean',    tag:'Salt, mist, and a faint hint of seagull.',      c1:'#c3f3ef', c2:'#0e9aa0', accent:'#0e8f97', bg1:'#e3fbf8', bg2:'#c9f1ee' },
+      { name:'Forest',   tag:'Petrichor and chlorophyll, freshly fallen.',    c1:'#cdeecb', c2:'#2f8a3e', accent:'#2f8a3e', bg1:'#e9f8e9', bg2:'#d2efd0' },
+      { name:'Desert',   tag:'Dry, warm, and faintly of nothing at all.',     c1:'#ffe1b8', c2:'#e08a2a', accent:'#d97e1f', bg1:'#fff3e2', bg2:'#ffe6c9' },
+      { name:'Midnight', tag:'Cool, quiet, slightly mysterious.',             c1:'#b9b9e8', c2:'#3a356f', accent:'#5b54b0', bg1:'#ecebfb', bg2:'#dcd9f6' },
+      { name:'Meadow',   tag:'Pollen-forward and proud. A real journey.',     c1:'#ffd9ec', c2:'#d24f93', accent:'#d24f93', bg1:'#fdeaf4', bg2:'#fbd7ea' },
+    ];
+
+    var root = document.documentElement.style;
+    var sw = document.getElementById('swatches');
+    var edTag = document.getElementById('edTag');
+    var canSub = document.getElementById('canSub');
+    var body = document.getElementById('canBody');
+    var cmp1 = document.getElementById('cmp1');
+
+    function apply(i) {
+      var e = editions[i];
+      root.setProperty('--accent', e.accent);
+      root.setProperty('--c1', e.c1);
+      root.setProperty('--c2', e.c2);
+      root.setProperty('--bg1', e.bg1);
+      root.setProperty('--bg2', e.bg2);
+      edTag.textContent = e.tag;
+      canSub.textContent = e.name;
+      [].forEach.call(sw.children, function (b, j) { b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
+    }
+
+    editions.forEach(function (e, i) {
+      var b = document.createElement('button');
+      b.className = 'swatch';
+      b.style.background = 'linear-gradient(160deg,' + e.c1 + ',' + e.c2 + ')';
+      b.setAttribute('aria-label', e.name);
+      b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+      b.addEventListener('click', function () { apply(i); });
+      sw.appendChild(b);
+    });
+    apply(0);
+
+    // floating bubbles inside the canister
+    for (var k = 0; k < 14; k++) {
+      var d = document.createElement('div');
+      d.className = 'bubble';
+      var size = 4 + Math.random() * 12;
+      d.style.width = d.style.height = size + 'px';
+      d.style.left = (10 + Math.random() * 76) + '%';
+      d.style.animationDuration = (4 + Math.random() * 5) + 's';
+      d.style.animationDelay = (-Math.random() * 6) + 's';
+      d.style.opacity = (0.3 + Math.random() * 0.5);
+      body.appendChild(d);
+    }
+  })();
+</script>
+</body>
+</html>
