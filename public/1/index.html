@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Air — Apple</title>
+<meta name="description" content="A breath of fresh air. The most essential product we've never made." />
+<link rel="stylesheet" href="/shared/base.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d1d1f' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M3 8h9a3 3 0 1 0-3-3'/><path d='M3 12h13.5a3 3 0 1 1-3 3'/><path d='M3 16h7a2.4 2.4 0 1 1-2.4 2.4'/></svg>" />
+<script defer src="/shared/chrome.js"></script>
+<script defer src="/shared/apple.js"></script>
+<script defer src="/shared/icons.js"></script>
+<style>
+  body { background: #000; color: #f5f5f7; }
+
+  /* product sub-nav theme already dark via class */
+
+  /* ---------- HERO ---------- */
+  .hero { position: relative; min-height: calc(100vh - var(--bars)); overflow: hidden;
+    padding: 40px 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .hero__sky { position: absolute; inset: 0;
+    background:
+      radial-gradient(120% 90% at 50% -10%, #16324f 0%, #0a1626 38%, #000 72%),
+      #000; }
+  .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero__orb { position: absolute; width: 70vw; max-width: 760px; aspect-ratio: 1; border-radius: 50%;
+    top: 8%; left: 50%; transform: translateX(-50%);
+    background: radial-gradient(circle at 50% 45%, rgba(110,195,244,.20), rgba(58,123,213,.06) 45%, transparent 66%);
+    filter: blur(8px); pointer-events: none; }
+  .hero__content { position: relative; z-index: 2; padding: 0 22px; }
+  .hero__eyebrow { color: #ff7a59; font-family: var(--sf); font-weight: 600; font-size: 21px; letter-spacing: 0; margin-bottom: 8px; }
+  .hero__word { font-family: var(--sf); font-weight: 600; font-size: clamp(96px, 22vw, 280px); line-height: .9;
+    letter-spacing: -.03em; background: linear-gradient(180deg,#fff 0%, #cfeaff 55%, #6ec3f4 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    animation: floaty 7s ease-in-out infinite; }
+  @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+  .hero__tag { font-family: var(--sf); font-weight: 600; font-size: clamp(24px, 4.4vw, 44px); letter-spacing: -.01em;
+    margin-top: 6px; }
+  .hero__shimmer { background: linear-gradient(90deg,#6ec3f4,#a0d8ff,#6ec3f4); background-size: 200% auto;
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    animation: shimmer 5s linear infinite; }
+  @keyframes shimmer { to { background-position: 200% center; } }
+  .hero__sub { color: #a1a1a6; font-size: clamp(17px,2.2vw,21px); max-width: 600px; margin: 18px auto 0; }
+  .hero__cta { margin-top: 28px; display: flex; gap: 28px; justify-content: center; flex-wrap: wrap; align-items: center; }
+  .hero__scroll { position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%); z-index: 2;
+    color: #86868b; font-size: 12px; letter-spacing: .02em; display: flex; flex-direction: column; align-items: center; gap: 7px; }
+  .hero__scroll span { width: 18px; height: 28px; border: 1.5px solid #6e6e73; border-radius: 12px; position: relative; }
+  .hero__scroll span::after { content:""; position:absolute; top:6px; left:50%; width:3px; height:6px; border-radius:2px;
+    background:#86868b; transform: translateX(-50%); animation: scrolldot 1.8s var(--ease) infinite; }
+  @keyframes scrolldot { 0%{opacity:0;transform:translate(-50%,0)} 30%{opacity:1} 100%{opacity:0;transform:translate(-50%,10px)} }
+
+  /* ---------- STATEMENT ---------- */
+  .statement { padding: 22vh 22px; text-align: center; }
+  .statement h2 { font-family: var(--sf); font-weight: 600; font-size: clamp(32px,5.6vw,72px); line-height: 1.06; letter-spacing: -.015em; max-width: 16ch; margin: 0 auto; }
+  .statement .dim { color: #6e6e73; }
+
+  /* ---------- BENTO ---------- */
+  .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+  .tile { background: #1d1d1f; border-radius: 28px; padding: 40px; overflow: hidden; position: relative;
+    display: flex; flex-direction: column; justify-content: space-between; min-height: 360px; }
+  .tile h3 { font-family: var(--sf); font-weight: 600; font-size: clamp(24px,3vw,32px); letter-spacing: -.01em; }
+  .tile p { color: #a1a1a6; font-size: 17px; margin-top: 8px; max-width: 34ch; }
+  .tile .big { font-family: var(--sf); font-weight: 600; font-size: clamp(56px,8vw,104px); line-height: 1; letter-spacing: -.02em;
+    background: linear-gradient(180deg,#fff,#7fb6e6); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+  .tile--n2 { grid-column: span 3; background: linear-gradient(150deg,#0b2238,#163a5a); }
+  .tile--o2 { grid-column: span 3; background: linear-gradient(150deg,#12233a,#1c4566); }
+  .tile--wide { grid-column: span 4; min-height: 300px; }
+  .tile--tall { grid-column: span 2; min-height: 300px; background: linear-gradient(160deg,#241a2e,#3a2350); }
+  .tile--full { grid-column: span 6; min-height: 260px; align-items: center; text-align: center; }
+  @media (max-width: 833px) {
+    .bento { grid-template-columns: 1fr; }
+    .tile, .tile--n2, .tile--o2, .tile--wide, .tile--tall, .tile--full { grid-column: 1 / -1; min-height: 260px; }
+  }
+
+  /* ---------- BREATHE ---------- */
+  .breathe { height: 130vh; position: relative; }
+  .breathe__pin { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; }
+  .breathe__circle { width: 220px; height: 220px; border-radius: 50%;
+    background: radial-gradient(circle at 50% 40%, #8fd3ff, #2f6db0 60%, #173a63);
+    box-shadow: 0 0 90px rgba(99,179,237,.55); animation: breathe 8s ease-in-out infinite; display: grid; place-items: center; }
+  .breathe__circle span { font-family: var(--sf); font-weight: 600; font-size: 20px; color: #fff; opacity: .9;
+    animation: breatheText 8s ease-in-out infinite; }
+  @keyframes breathe { 0%,100% { transform: scale(.78); } 45%,55% { transform: scale(1.18); } }
+  @keyframes breatheText { 0%,100% { content:"Exhale"; } 50% { content:"Inhale"; } }
+  .breathe h2 { font-family: var(--sf); font-weight: 600; font-size: clamp(28px,4.4vw,52px); letter-spacing:-.01em; text-align:center; }
+  .breathe p { color:#86868b; font-size:19px; text-align:center; max-width: 30ch; }
+
+  /* ---------- SPECS STRIP ---------- */
+  .specs { display: grid; grid-template-columns: repeat(4,1fr); gap: 40px 24px; text-align: center; }
+  .specs .num { font-family: var(--sf); font-weight: 600; font-size: clamp(40px,5.5vw,68px); letter-spacing: -.02em;
+    background: linear-gradient(180deg,#fff,#8ec5ee); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+  .specs .lab { color: #86868b; font-size: 16px; margin-top: 6px; }
+  @media (max-width: 833px) { .specs { grid-template-columns: repeat(2,1fr); } }
+
+  /* ---------- CLOSING ---------- */
+  .closing { text-align: center; padding: 20vh 22px; }
+  .closing h2 { font-family: var(--sf); font-weight: 600; font-size: clamp(40px,8vw,108px); letter-spacing: -.02em; line-height: .98;
+    background: linear-gradient(180deg,#fff,#6ec3f4); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+  .closing p { color:#a1a1a6; font-size: clamp(19px,2.4vw,24px); margin-top: 16px; }
+  .closing .hero__cta { margin-top: 30px; }
+</style>
+</head>
+<body data-theme="dark">
+<div id="gnav-root"></div>
+
+<!-- Product sub-nav -->
+<nav class="subnav subnav--dark" aria-label="Air">
+  <div class="subnav__in">
+    <a class="subnav__name" href="/1">Air</a>
+    <div class="subnav__right">
+      <ul class="subnav__links">
+        <li><a href="/1" class="is-active">Air</a></li>
+        <li><a href="/2">Air Pro</a></li>
+        <li><a href="/3">Editions</a></li>
+        <li><a href="/4">Environment</a></li>
+        <li><a href="/5">The Film</a></li>
+      </ul>
+      <a class="subnav__buy" href="/#buy">Buy</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="overview">
+  <div class="hero__sky"></div>
+  <div class="hero__orb" data-parallax="0.06"></div>
+  <canvas data-airfield data-tint="180,220,255" data-density="0.00010"></canvas>
+  <div class="hero__content">
+    <p class="hero__eyebrow">New</p>
+    <h1 class="hero__word">Air</h1>
+    <p class="hero__tag"><span class="hero__shimmer">A breath of fresh air.</span></p>
+    <p class="hero__sub">The most essential product we’ve ever made. And we didn’t make it at all.</p>
+    <div class="hero__cta">
+      <a class="btn btn--primary" href="#">Inhale now</a>
+      <a class="clink clink--dark" href="#specs">Learn more</a>
+    </div>
+  </div>
+  <div class="hero__scroll"><span></span>Scroll</div>
+</header>
+
+<!-- STATEMENT -->
+<section class="statement reveal">
+  <h2>You’ve been using it your whole life.<br /><span class="dim">We just decided to take credit.</span></h2>
+</section>
+
+<!-- BENTO -->
+<section class="section" id="specs">
+  <div class="wrap wrap--wide">
+    <p class="eyebrow center reveal" style="color:#6ec3f4;margin-bottom:50px">Engineered by nature. Marketed by us.</p>
+    <div class="bento">
+      <div class="tile tile--n2 reveal reveal--scale">
+        <div class="big">78<span style="font-size:.4em">%</span></div>
+        <div><h3>Nitrogen.</h3><p>The quiet majority. It does almost nothing, beautifully.</p></div>
+      </div>
+      <div class="tile tile--o2 reveal reveal--scale" style="--d:90ms">
+        <div class="big">21<span style="font-size:.4em">%</span></div>
+        <div><h3>Oxygen.</h3><p>The part you’re really here for. Now in every single breath.</p></div>
+      </div>
+      <div class="tile tile--wide reveal" style="--d:60ms">
+        <h3>Invisible by design.</h3>
+        <p>No bezels. No notch. No color options to agonize over. Air is the first product so beautifully designed you can’t even see it.</p>
+      </div>
+      <div class="tile tile--tall reveal" style="--d:140ms">
+        <h3>Zero setup.</h3>
+        <p>No cable. No account. No software update at 2&nbsp;a.m. It just works, the moment you’re born.</p>
+      </div>
+      <div class="tile tile--full reveal" style="--d:40ms">
+        <h3 style="font-size:clamp(28px,4vw,44px)">Available everywhere you are.<br />Pre-installed on Earth since&nbsp;day&nbsp;one.</h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BREATHE -->
+<section class="breathe">
+  <div class="breathe__pin">
+    <div class="breathe__circle"><span id="breatheLabel">Breathe</span></div>
+    <h2>Try it now.</h2>
+    <p>Go ahead. Inhale through the nose. Hold. Release. That was Air. Pretty good, right?</p>
+  </div>
+</section>
+
+<!-- SPECS STRIP -->
+<section class="section bg-black" id="refills">
+  <div class="wrap">
+    <p class="eyebrow center reveal" style="color:#6ec3f4;margin-bottom:54px">Air, by the numbers.</p>
+    <div class="specs">
+      <div class="reveal"><div class="num"><span data-count="11000" data-suffix="L">0</span></div><div class="lab">Inhaled per day</div></div>
+      <div class="reveal" style="--d:80ms"><div class="num"><span data-count="100" data-suffix="%">0</span></div><div class="lab">Recyclable, forever</div></div>
+      <div class="reveal" style="--d:160ms"><div class="num"><span data-count="0" data-prefix="$">0</span></div><div class="lab">Starting price</div></div>
+      <div class="reveal" style="--d:240ms"><div class="num"><span data-count="4.5" data-suffix="B">0</span></div><div class="lab">Years of battery life</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="closing">
+  <h2>Air.<br />Don’t hold your breath.</h2>
+  <p>Actually — please don’t. It’s bad for you.</p>
+  <div class="hero__cta">
+    <a class="btn btn--primary" href="#">Inhale now</a>
+    <a class="clink clink--dark" href="/2">See Air Pro</a>
+  </div>
+</section>
+
+<div id="afoot-root"></div>
+
+<script>
+  // Breathing label sync with the 8s circle animation
+  (function () {
+    const el = document.getElementById('breatheLabel');
+    if (!el) return;
+    const phases = [[0,'Breathe in'],[3200,'Hold'],[4000,'Breathe out'],[7600,'Hold']];
+    const start = performance.now();
+    function tick(now) {
+      const t = (now - start) % 8000;
+      let label = phases[0][1];
+      for (const [ms, txt] of phases) if (t >= ms) label = txt;
+      el.textContent = label;
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  })();
+</script>
+</body>
+</html>
